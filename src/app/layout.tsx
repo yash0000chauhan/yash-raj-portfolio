@@ -13,7 +13,7 @@ function metadataBaseUrl() {
   try {
     return new URL(siteUrl);
   } catch {
-    return new URL("https://yash-raj-portfolio.vercel.app");
+    return new URL("https://yash-raj-portfolio-ten.vercel.app");
   }
 }
 

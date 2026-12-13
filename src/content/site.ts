@@ -1,5 +1,26 @@
-const DEFAULT_SITE_URL = "https://yash-raj-portfolio.vercel.app";
+// Hostname that currently serves this repo. yash-raj-portfolio.vercel.app is a
+// different Vercel project (old template) and must not be the SEO fallback.
+const DEFAULT_SITE_URL = "https://yash-raj-portfolio-ten.vercel.app";
 const DEFAULT_EMAIL = "yash2022raj2026@gmail.com";
+
+function normalizeHttpUrl(raw: string) {
+  const parsed = new URL(raw);
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    throw new Error("unsupported site url protocol");
+  }
+  const path = parsed.pathname === "/" ? "" : parsed.pathname.replace(/\/$/, "");
+  return `${parsed.origin}${path}`;
+}
+
+function vercelProductionUrl() {
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (!host) return "";
+  try {
+    return normalizeHttpUrl(host.includes("://") ? host : `https://${host}`);
+  } catch {
+    return "";
+  }
+}
 
 function resolveSiteUrl(raw: string | undefined) {
   const candidate = raw?.trim().replace(/\/$/, "") ?? "";
@@ -8,16 +29,9 @@ function resolveSiteUrl(raw: string | undefined) {
     if (!candidate) {
       throw new Error("empty site url");
     }
-
-    const parsed = new URL(candidate);
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      throw new Error("unsupported site url protocol");
-    }
-
-    const path = parsed.pathname === "/" ? "" : parsed.pathname.replace(/\/$/, "");
-    return `${parsed.origin}${path}`;
+    return normalizeHttpUrl(candidate);
   } catch {
-    return DEFAULT_SITE_URL;
+    return vercelProductionUrl() || DEFAULT_SITE_URL;
   }
 }
 

@@ -14,7 +14,17 @@ function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+function isAllowedFetchSite(request: Request) {
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite === null) return true;
+  return fetchSite === "same-origin" || fetchSite === "none";
+}
+
 export async function POST(request: Request) {
+  if (!isAllowedFetchSite(request)) {
+    return NextResponse.json({ ok: false, message: "Forbidden." }, { status: 403 });
+  }
+
   let body: Payload;
 
   try {

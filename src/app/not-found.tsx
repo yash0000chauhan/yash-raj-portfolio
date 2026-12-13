@@ -10,14 +10,28 @@ export default function NotFound() {
         This page is not part of the portfolio.
       </h1>
       <p className="mt-4 text-zinc-400">
-        The work lives on the home page and in the project case studies.
+        The work lives on the home page, the projects list, and the case studies.
       </p>
-      <Link
-        href="/"
-        className="mt-8 text-sm text-sky-300 underline-offset-4 hover:underline"
-      >
-        Back home
-      </Link>
+      <div className="mt-8 flex flex-wrap gap-4">
+        <Link
+          href="/"
+          className="text-sm text-sky-300 underline-offset-4 hover:underline"
+        >
+          Back home
+        </Link>
+        <Link
+          href="/projects"
+          className="text-sm text-sky-300 underline-offset-4 hover:underline"
+        >
+          View projects
+        </Link>
+        <Link
+          href="/resume"
+          className="text-sm text-sky-300 underline-offset-4 hover:underline"
+        >
+          Resume
+        </Link>
+      </div>
     </main>
   );
 }

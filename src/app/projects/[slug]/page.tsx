@@ -51,7 +51,7 @@ export default async function ProjectPage({ params }: PageProps) {
       <main className="mx-auto max-w-3xl px-4 pt-28 pb-20 sm:px-6">
         <p className="mb-6">
           <Link
-            href="/#projects"
+            href="/projects"
             className="text-sm text-zinc-400 hover:text-zinc-200"
           >
             ← Back to projects
